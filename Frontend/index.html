@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fullstack Website - Alexis & Yanis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+    <div class="wrapper">   
+        <h1>Fullstack Website - Alexis & Yanis</h1>
+        <p class="subtitle">Choose a CV to view</p>
+
+        <div class="cards" id="users"></div>
+    </div>
+    
+    <script>
+        async function loadUsers() {
+            const r1 = await fetch('api.php?action=get_user&user_id=1');
+            const r2 = await fetch('api.php?action=get_user&user_id=2');
+            const u1 = await r1.json();
+            const u2 = await r2.json();
+            
+            document.getElementById('users').innerHTML = `
+                <div class="card" onclick="window.location.href='view.php?user_id=1'">
+                    <img src="${u1.photo_url}" alt="${u1.first_name}">
+                    <h2>${u1.first_name} ${u1.name}</h2>
+                    <p>${u1.bio}</p>
+                    <a href="view.php?user_id=1" class="btn">View CV</a>
+                </div>
+                <div class="card" onclick="window.location.href='view.php?user_id=2'">
+                    <img src="${u2.photo_url}" alt="${u2.first_name}">
+                    <h2>${u2.first_name} ${u2.name}</h2>
+                    <p>${u2.bio}</p>
+                    <a href="view.php?user_id=2" class="btn">View CV</a>
+                </div>
+            `;
+        }
+        
+        loadUsers();
+    </script>
+</body>
+</html>
